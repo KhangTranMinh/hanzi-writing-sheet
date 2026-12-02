@@ -1,0 +1,155 @@
+{
+  "created_at": "02/12/2026 17:45:15 (Asia/Ho_Chi_Minh)",
+  "exercises": [
+    {
+      "question": "Bạn cùng phòng của tôi đang tìm đèn bàn.",
+      "hanzi": "我的室友在找台灯。",
+      "pinyin": "Wǒ de shì yǒu zài zhǎo tái dēng."
+    },
+    {
+      "question": "Chỗ này rất ồn.",
+      "hanzi": "这个地方很吵。",
+      "pinyin": "Zhè ge dì fang hěn chǎo."
+    },
+    {
+      "question": "Hôm nay hàng xóm của tôi rất ồn ào.",
+      "hanzi": "今天我的邻居很吵。",
+      "pinyin": "Jīn tiān wǒ de lín jū hěn chǎo."
+    },
+    {
+      "question": "Kệ sách đó rất nặng.",
+      "hanzi": "那个书架很重。",
+      "pinyin": "Nà ge shū jià hěn zhòng."
+    },
+    {
+      "question": "Những cái ghế này đều rất bẩn.",
+      "hanzi": "这些椅子都很脏。",
+      "pinyin": "Zhè xiē yǐ zi dōu hěn zāng."
+    },
+    {
+      "question": "Mũ của bạn ở đâu?",
+      "hanzi": "你的帽子在哪里？",
+      "pinyin": "Nǐ de mào zi zài nǎ lǐ?"
+    },
+    {
+      "question": "Tôi đang tìm quần áo và mũ của mình.",
+      "hanzi": "我在找我的衣服和帽子。",
+      "pinyin": "Wǒ zài zhǎo wǒ de yī fu hé mào zi."
+    },
+    {
+      "question": "Những cái mũ đó vẫn còn ở đây.",
+      "hanzi": "那些帽子还在这里。",
+      "pinyin": "Nà xiē mào zi hái zài zhè lǐ."
+    },
+    {
+      "question": "Bạn muốn mua đũa hay muỗng?",
+      "hanzi": "你想买筷子还是勺子？",
+      "pinyin": "Nǐ xiǎng mǎi kuài zi hái shì sháo zi?"
+    },
+    {
+      "question": "Những chiếc đũa này vẫn còn bẩn.",
+      "hanzi": "这些筷子还很脏。",
+      "pinyin": "Zhè xiē kuài zi hái hěn zāng."
+    },
+    {
+      "question": "Bạn rửa những cái muỗng đó trước nhé!",
+      "hanzi": "你先洗那些勺子吧！",
+      "pinyin": "Nǐ xiān xǐ nà xiē sháo zi ba!"
+    },
+    {
+      "question": "Đừng vứt những món đồ này đi.",
+      "hanzi": "别扔掉这些东西。",
+      "pinyin": "Bié rēng diào zhè xiē dōng xi."
+    },
+    {
+      "question": "Tôi muốn vứt những bộ quần áo cũ đó đi.",
+      "hanzi": "我想扔掉那些旧衣服。",
+      "pinyin": "Wǒ xiǎng rēng diào nà xiē jiù yī fu."
+    },
+    {
+      "question": "Bạn đang tìm cây lau nhà phải không?",
+      "hanzi": "你在找拖把吗？",
+      "pinyin": "Nǐ zài zhǎo tuō bǎ ma?"
+    },
+    {
+      "question": "Máy hút bụi của hàng xóm ở đâu?",
+      "hanzi": "邻居的吸尘器在哪里？",
+      "pinyin": "Lín jū de xī chén qì zài nǎ lǐ?"
+    },
+    {
+      "question": "Tôi có thể mượn máy hút bụi của bạn không?",
+      "hanzi": "我可以借你的吸尘器吗？",
+      "pinyin": "Wǒ kě yǐ jiè nǐ de xī chén qì ma?"
+    },
+    {
+      "question": "Cùng dọn phòng khách nhé!",
+      "hanzi": "一起打扫客厅吧！",
+      "pinyin": "Yì qǐ dǎ sǎo kè tīng ba!"
+    },
+    {
+      "question": "Bạn cùng phòng đang dọn bếp.",
+      "hanzi": "室友在打扫厨房。",
+      "pinyin": "Shì yǒu zài dǎ sǎo chú fáng."
+    },
+    {
+      "question": "Chỗ này rất bẩn, bạn dọn trước nhé!",
+      "hanzi": "这个地方很脏，你先打扫吧！",
+      "pinyin": "Zhè ge dì fang hěn zāng, nǐ xiān dǎ sǎo ba!"
+    },
+    {
+      "question": "Bạn muốn dọn phòng ngủ hay phòng khách trước?",
+      "hanzi": "你想先打扫卧室还是客厅？",
+      "pinyin": "Nǐ xiǎng xiān dǎ sǎo wò shì hái shì kè tīng?"
+    },
+    {
+      "question": "Cây lau nhà vẫn còn trong nhà vệ sinh.",
+      "hanzi": "拖把还在洗手间。",
+      "pinyin": "Tuō bǎ hái zài xǐ shǒu jiān."
+    },
+    {
+      "question": "Hôm nay ai dùng cây lau nhà?",
+      "hanzi": "今天谁用拖把？",
+      "pinyin": "Jīn tiān shéi yòng tuō bǎ?"
+    },
+    {
+      "question": "Máy hút bụi rất nặng và vẫn còn dùng được.",
+      "hanzi": "吸尘器很重，还可以用。",
+      "pinyin": "Xī chén qì hěn zhòng, hái kě yǐ yòng."
+    },
+    {
+      "question": "Bạn cùng phòng thường lau kệ sách.",
+      "hanzi": "室友常常擦书架。",
+      "pinyin": "Shì yǒu cháng cháng cā shū jià."
+    },
+    {
+      "question": "Chiếc đèn bàn cũ đó vẫn còn dùng được.",
+      "hanzi": "那个旧台灯还可以用。",
+      "pinyin": "Nà ge jiù tái dēng hái kě yǐ yòng."
+    },
+    {
+      "question": "Sao bạn muốn vứt những cái ghế đó đi?",
+      "hanzi": "你为什么想扔掉那些椅子？",
+      "pinyin": "Nǐ wèi shén me xiǎng rēng diào nà xiē yǐ zi?"
+    },
+    {
+      "question": "Tôi muốn tìm một chỗ mới để đọc sách.",
+      "hanzi": "我想找个新地方看书。",
+      "pinyin": "Wǒ xiǎng zhǎo ge xīn dì fang kàn shū."
+    },
+    {
+      "question": "Những món đồ này đều là của bạn cùng phòng tôi.",
+      "hanzi": "这些东西都是我室友的。",
+      "pinyin": "Zhè xiē dōng xi dōu shì wǒ shì yǒu de."
+    },
+    {
+      "question": "Hôm nay tôi và bạn cùng phòng cùng dọn căn hộ.",
+      "hanzi": "今天我和室友一起打扫公寓。",
+      "pinyin": "Jīn tiān wǒ hé shì yǒu yì qǐ dǎ sǎo gōng yù."
+    },
+    {
+      "question": "Phòng ngủ vẫn còn rất bẩn, ai muốn dọn?",
+      "hanzi": "卧室还很脏，谁想打扫？",
+      "pinyin": "Wò shì hái hěn zāng, shéi xiǎng dǎ sǎo?"
+    }
+  ]
+}
