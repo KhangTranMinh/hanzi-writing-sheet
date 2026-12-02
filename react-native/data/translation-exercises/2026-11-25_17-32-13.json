@@ -39,7 +39,7 @@
     {
       "question": "Tôi muốn cùng bạn bè ra ngoài chơi.",
       "hanzi": "我想和朋友一起出去玩儿。",
-      "pinyin": "Wǒ xiǎng hé péng you yì qǐ chū qù wánr."
+      "pinyin": "Wǒ xiǎng hé péng you yī qǐ chū qù wánr."
     },
     {
       "question": "Tôi có thể mượn máy tính của anh trai không?",
@@ -94,12 +94,12 @@
     {
       "question": "Bạn của tôi có một con thỏ.",
       "hanzi": "我的朋友有一只兔子。",
-      "pinyin": "Wǒ de péng you yǒu yì zhī tù zi."
+      "pinyin": "Wǒ de péng you yǒu yī zhī tù zi."
     },
     {
       "question": "Con có thể cùng chị gái đi công viên không?",
       "hanzi": "我可以和姐姐一起去公园吗？",
-      "pinyin": "Wǒ kě yǐ hé jiě jie yì qǐ qù gōng yuán ma?"
+      "pinyin": "Wǒ kě yǐ hé jiě jie yī qǐ qù gōng yuán ma?"
     }
   ]
 }
