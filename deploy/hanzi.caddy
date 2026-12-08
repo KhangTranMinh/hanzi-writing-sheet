@@ -1,5 +1,5 @@
 # Cài vào /etc/caddy/sites/hanzi.caddy (root Caddyfile chỉ có `import sites/*.caddy`).
-# Xem deploy/install.md. KHÔNG commit hash mật khẩu: nằm ở /etc/caddy/hanzi-users.caddy trên VPS.
+# Xem deploy/install.md.
 
 (hanzi_cache_headers) {
 	# URL có ?v=<phiên bản> (do scripts/web/version.py tạo) đổi mỗi bản => cache dài được.
@@ -20,11 +20,6 @@ hanzi-khang.duckdns.org {
 			roll_keep_for 720h
 		}
 		format json
-	}
-
-	# Toàn bộ site (kể cả /api) cần đăng nhập. File users chứa các dòng "<user> <bcrypt hash>".
-	basic_auth {
-		import /etc/caddy/hanzi-users.caddy
 	}
 
 	header {

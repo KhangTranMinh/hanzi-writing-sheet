@@ -20,7 +20,7 @@ GitHub Actions publishes the contents of `web/` to [GitHub Pages](https://khangt
 
 ## VPS version
 
-The same web app can also run on a VPS at <https://hanzi-khang.duckdns.org> behind Caddy basic auth, with a small Go API (`server/`) that lets you mark a whole translation exercise as done. GitHub Pages stays public and unchanged; the page hides the feature when the API is not reachable. Setup, deploy and rollback steps: [deploy/install.md](deploy/install.md).
+The same web app can also run on a VPS at <https://hanzi-khang.duckdns.org> behind Caddy (no login), with a small Go API (`server/`) that lets you mark a whole translation exercise as done. GitHub Pages stays public and unchanged; the page hides the feature when the API is not reachable. Setup, deploy and rollback steps: [deploy/install.md](deploy/install.md).
 
 ## React Native app
 

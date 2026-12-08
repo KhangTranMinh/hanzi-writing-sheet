@@ -11,7 +11,6 @@
 #   DRY_RUN=1         chỉ build + in các lệnh ssh/scp/smoke, không đụng VPS
 #   SSH_HOST          alias SSH (mặc định: pokepoke)
 #   HANZI_URL         địa chỉ site (mặc định: https://hanzi-khang.duckdns.org)
-#   HANZI_AUTH        user:pass của basic auth cho smoke; không có thì script hỏi. KHÔNG lưu vào repo.
 set -euo pipefail
 
 HOST=${SSH_HOST:-pokepoke}
@@ -97,7 +96,7 @@ REMOTE_EOF
 case "${1:-}" in
   --print-remote) printf '%s\n' "$REMOTE"; exit 0 ;;
   --print-remote-rollback) printf '%s\n' "$REMOTE_ROLLBACK"; exit 0 ;;
-  -h | --help) sed -n '2,15p' "$0"; exit 0 ;;
+  -h | --help) sed -n "2,14p" "$0"; exit 0 ;;
 esac
 
 [ $# -le 1 ] || { echo "usage: $0 [<version> | --rollback]" >&2; exit 2; }
@@ -127,42 +126,30 @@ remote_root() {
   fi
 }
 
-# Smoke qua HTTPS với basic auth. Mật khẩu đưa cho curl qua stdin (-K -), không nằm trên dòng lệnh.
+# Smoke qua HTTPS (site không cần đăng nhập).
 smoke() {
   if [ "$DRY" = 1 ]; then
-    echo "[dry-run] would smoke-test $URL (needs HANZI_AUTH=user:pass or prompts)"
+    echo "[dry-run] would smoke-test $URL"
     return 0
   fi
-  local auth=${HANZI_AUTH:-} user pass
-  if [ -z "$auth" ]; then
-    read -r -p "basic auth user for $URL: " user
-    read -r -s -p "password: " pass
-    echo
-    auth="$user:$pass"
-  fi
   local fail=0 got i
-  # code <tên> <path> <mong đợi> <có auth 0|1>: thử lại vài lần vì restart mất ~1 s.
+  # code <tên> <path> <mong đợi>: thử lại vài lần vì restart mất ~1 s.
   code() {
-    local name=$1 path=$2 want=$3 withauth=$4
+    local name=$1 path=$2 want=$3
     got=""
     for ((i = 1; i <= ${SMOKE_TRIES:-15}; i++)); do
-      if [ "$withauth" = 1 ]; then
-        got=$(printf 'user = "%s"\n' "$auth" | curl -sS -K - -o /dev/null -w '%{http_code}' --max-time 5 "$URL$path" 2>/dev/null || true)
-      else
-        got=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 "$URL$path" 2>/dev/null || true)
-      fi
+      got=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 "$URL$path" 2>/dev/null || true)
       if [ "$got" = "$want" ]; then echo "ok   $name: $path -> $got"; return 0; fi
       sleep "${SMOKE_SLEEP:-2}"
     done
     echo "FAIL $name: $path -> ${got:-no response} (want $want)" >&2
     fail=1
   }
-  code "site needs auth" / 401 0
-  code "site" / 200 1
-  code "api health" /api/health 200 1
-  code "api progress" /api/translation-progress 200 1
+  code "site" / 200
+  code "api health" /api/health 200
+  code "api progress" /api/translation-progress 200
   local body
-  body=$(printf 'user = "%s"\n' "$auth" | curl -sS -K - --max-time 5 "$URL/api/translation-progress" 2>/dev/null || true)
+  body=$(curl -sS --max-time 5 "$URL/api/translation-progress" 2>/dev/null || true)
   case "$body" in
     '{"done":'*) echo "ok   api progress body is JSON" ;;
     *) echo "FAIL api progress body: $body" >&2; fail=1 ;;
