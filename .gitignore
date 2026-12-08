@@ -23,3 +23,9 @@ local/.venv/
 # Track project skills despite global ignore rules.
 !/.claude/
 !/.agents/
+
+# VPS API build output and local databases
+/server/dist/
+*.db
+*.db-wal
+*.db-shm

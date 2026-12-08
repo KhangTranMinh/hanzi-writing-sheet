@@ -1,0 +1,25 @@
+# Chép vào /etc/systemd/system/hanzi-api.service (xem deploy/install.md).
+[Unit]
+Description=Hanzi API (translation progress)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=hanzi
+Group=hanzi
+EnvironmentFile=/etc/hanzi/hanzi.env
+ExecStart=/opt/hanzi/current/hanzi-api
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGTERM
+UMask=0027
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/hanzi
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

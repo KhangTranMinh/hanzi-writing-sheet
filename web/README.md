@@ -60,3 +60,7 @@ The catalog `lessons/index.json` is generated outside `data/` because the static
 ## Translation exercises
 
 Add timestamped JSON files to `shared/data/translation-exercises/`. The shared data sync generates `translation-exercises/index.json` so the static site can list the exercises. Each file contains an `exercises` array with `question`, `hanzi`, and `pinyin` strings.
+
+### Marking exercises as done (VPS version only)
+
+On the VPS version (see `deploy/install.md`) the page calls `/api/translation-progress`. When that returns JSON, the list shows **Đã dịch xong** on finished exercises and an opened exercise gets a **Đánh dấu đã dịch xong** / **Bỏ đánh dấu** button. On GitHub Pages and with `run_web_local.py` the request fails and the page looks and works as before.

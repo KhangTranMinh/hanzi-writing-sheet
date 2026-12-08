@@ -9,6 +9,64 @@ async function loadJSON(path) {
   return response.json();
 }
 
+// Server-side progress exists only on the VPS version. Anywhere else (e.g. GitHub Pages)
+// the request fails or is not JSON and the feature stays hidden.
+const PROGRESS_API = '/api/translation-progress';
+
+async function loadProgress() {
+  try {
+    const response = await fetch(PROGRESS_API, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!data || typeof data.done !== 'object' || data.done === null || Array.isArray(data.done)) return null;
+    return new Map(Object.entries(data.done));
+  } catch {
+    return null;
+  }
+}
+
+async function setDone(exerciseId, done) {
+  const response = await fetch(`${PROGRESS_API}/${encodeURIComponent(exerciseId)}`, { method: done ? 'PUT' : 'DELETE' });
+  if (!response.ok) throw new Error('Không lưu được');
+}
+
+function makeDoneToggle(exerciseId, progress) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'translation-done';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'translation-done-toggle';
+  const message = document.createElement('p');
+  message.className = 'translation-done-message';
+  message.setAttribute('role', 'status');
+  const render = () => {
+    const done = progress.has(exerciseId);
+    button.textContent = done ? 'Bỏ đánh dấu' : 'Đánh dấu đã dịch xong';
+    button.setAttribute('aria-pressed', String(done));
+    wrapper.classList.toggle('is-done', done);
+  };
+  button.addEventListener('click', async () => {
+    const wasDone = progress.has(exerciseId);
+    const previous = progress.get(exerciseId);
+    if (wasDone) progress.delete(exerciseId); else progress.set(exerciseId, new Date().toISOString());
+    message.textContent = '';
+    button.disabled = true;
+    render();
+    try {
+      await setDone(exerciseId, !wasDone);
+    } catch {
+      if (wasDone) progress.set(exerciseId, previous); else progress.delete(exerciseId);
+      message.textContent = 'Không lưu được, vui lòng thử lại.';
+      render();
+    } finally {
+      button.disabled = false;
+    }
+  });
+  render();
+  wrapper.append(button, message);
+  return wrapper;
+}
+
 function dateLabel(id) {
   const match = id.match(/^(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})/);
   const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
@@ -79,6 +137,7 @@ function makeCard(exercise, index) {
 }
 
 async function show() {
+  const progressPromise = loadProgress();
   try {
     if (id !== null) {
       if (!idPattern.test(id)) throw new Error('invalid');
@@ -93,9 +152,11 @@ async function show() {
       const cards = document.createElement('div');
       cards.className = 'translation-cards';
       data.exercises.forEach((exercise, index) => cards.append(makeCard(exercise, index)));
+      const progress = await progressPromise;
+      if (progress) content.append(makeDoneToggle(id, progress));
       content.append(cards);
     } else {
-      const ids = await loadJSON('index.json');
+      const [ids, progress] = await Promise.all([loadJSON('index.json'), progressPromise]);
       if (!Array.isArray(ids) || ids.some(item => typeof item !== 'string' || !idPattern.test(item))) throw new Error('invalid');
       if (!ids.length) { status.textContent = 'Chưa có bài tập nào.'; return; }
       const list = document.createElement('nav');
@@ -125,6 +186,13 @@ async function show() {
         arrow.className = 'option-arrow';
         arrow.setAttribute('aria-hidden', 'true');
         arrow.textContent = '→';
+        if (progress && progress.has(item)) {
+          link.classList.add('is-done');
+          const mark = document.createElement('span');
+          mark.className = 'translation-done-mark';
+          mark.textContent = '✓ Đã dịch xong';
+          text.append(mark);
+        }
         link.append(badge, text, arrow);
         list.append(link);
       });

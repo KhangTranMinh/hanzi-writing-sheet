@@ -1,0 +1,46 @@
+# Cài vào /etc/caddy/sites/hanzi.caddy (root Caddyfile chỉ có `import sites/*.caddy`).
+# Xem deploy/install.md. KHÔNG commit hash mật khẩu: nằm ở /etc/caddy/hanzi-users.caddy trên VPS.
+
+(hanzi_cache_headers) {
+	# URL có ?v=<phiên bản> (do scripts/web/version.py tạo) đổi mỗi bản => cache dài được.
+	@hanzi_versioned query v=*
+	header @hanzi_versioned Cache-Control "public, max-age=31536000, immutable"
+	# Còn lại (HTML, JSON, dữ liệu): luôn kiểm tra lại với server (ETag) để bản mới có hiệu lực ngay.
+	@hanzi_unversioned not query v=*
+	header @hanzi_unversioned Cache-Control "no-cache"
+}
+
+hanzi-khang.duckdns.org {
+	encode zstd gzip
+
+	log {
+		output file /var/log/caddy/hanzi.access.log {
+			roll_size 10MiB
+			roll_keep 5
+			roll_keep_for 720h
+		}
+		format json
+	}
+
+	# Toàn bộ site (kể cả /api) cần đăng nhập. File users chứa các dòng "<user> <bcrypt hash>".
+	basic_auth {
+		import /etc/caddy/hanzi-users.caddy
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+
+	# API Go chỉ nghe 127.0.0.1:8091.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8091
+	}
+
+	handle {
+		root * /srv/hanzi/site/current
+		import hanzi_cache_headers
+		file_server
+	}
+}

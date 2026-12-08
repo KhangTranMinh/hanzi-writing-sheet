@@ -285,3 +285,16 @@ h1 { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; letter-sp
 .back-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #eedcd0; border-radius: 999px; background: #fff9f3; color: #87513e; }
 .back-link:hover { background: #fbeee2; text-decoration: none; }
 .back-link:focus-visible { outline: 3px solid #ae7259; outline-offset: 3px; }
+
+/* Server-side "done" marking (only shown when the VPS API is reachable). */
+.translation-done-mark { color: #496743; font-size: 13px; font-weight: 700; }
+.home-option.is-done { border-color: #cfdcc6; }
+.translation-done { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.translation-done-toggle { min-height: 40px; padding: 8px 16px; border: 2px solid #d4ae98; border-radius: 12px; background: #fffdf9; color: #8a4732; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; }
+.translation-done-toggle:hover { background: #fcf1e9; }
+.translation-done-toggle:focus-visible { outline: 3px solid #ae7259; outline-offset: 2px; }
+.translation-done-toggle:disabled { cursor: wait; opacity: .7; }
+.translation-done.is-done .translation-done-toggle { border-color: #b5c9a8; background: #e6eee0; color: #43583a; }
+.translation-done.is-done .translation-done-toggle::before { content: '✓ '; }
+.translation-done-message { margin: 0; color: #97533d; font-size: 13px; }
+.translation-done-message:empty { display: none; }

@@ -18,6 +18,10 @@ See [web/README.md](web/README.md). This static browser app offers printable wri
 
 GitHub Actions publishes the contents of `web/` to [GitHub Pages](https://khangtranminh.github.io/hanzi-writing-sheet/) on every push to `main`.
 
+## VPS version
+
+The same web app can also run on a VPS at <https://hanzi-khang.duckdns.org> behind Caddy basic auth, with a small Go API (`server/`) that lets you mark a whole translation exercise as done. GitHub Pages stays public and unchanged; the page hides the feature when the API is not reachable. Setup, deploy and rollback steps: [deploy/install.md](deploy/install.md).
+
 ## React Native app
 
 See [react-native/README.md](react-native/README.md). This Expo project is a mobile app for Android and iOS that shares learning data with the web app.
