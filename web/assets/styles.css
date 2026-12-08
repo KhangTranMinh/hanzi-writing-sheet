@@ -268,6 +268,9 @@ textarea.translation-input { min-height: 44px; padding: 8px 12px; }
   border-radius: 11px;
   box-shadow: inset 0 2px 1px rgba(255, 255, 255, .7), 0 3px 0 rgba(116, 89, 73, .12);
 }
+.home-option:nth-child(2) .option-icon { background: #dcebf5; color: #315e78; }
+.home-option:nth-child(3) .option-icon { background: #e6eee0; color: #496743; }
+.home-option:nth-child(4) .option-icon { background: #ede7f2; color: #675574; }
 .mode-option { border: 2px solid #f0e3d9; border-radius: 14px; }
 .mode-option:has(input:checked) { border-color: #d4ae98; background: #fcf1e9; }
 textarea { border-radius: 12px; }
