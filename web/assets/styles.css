@@ -155,3 +155,133 @@ textarea.translation-input.is-shaking { animation: translation-shake .35s ease-i
   40%, 80% { transform: translateX(6px); }
 }
 @media (prefers-reduced-motion: reduce) { textarea.translation-input.is-shaking { animation: none; } }
+
+/* Shared warm palette and compact layout across the learning tools. */
+:root { color: #352b27; background: #f8f4ee; }
+body { background: #f8f4ee; }
+.app-shell { width: min(100% - 40px, 800px); padding: 48px 0 48px; }
+.back-link { margin-bottom: 28px; color: #97533d; }
+.page-header { margin-bottom: 32px; }
+.eyebrow { color: #946a56; letter-spacing: .12em; }
+h1 { margin: 12px 0 10px; color: #352b27; font: 700 clamp(28px, 5vw, 40px)/1.15 ui-sans-serif, system-ui, sans-serif; letter-spacing: -.035em; }
+.page-header p { color: #6f6058; font-size: 14px; }
+.home-options, .translation-cards { gap: 8px; }
+.home-option { min-height: 64px; gap: 14px; padding: 16px; border-color: #e8dcd1; border-radius: 10px; background: #fffefa; box-shadow: none; }
+.home-option:hover { transform: none; border-color: #cda995; }
+.home-option small { margin-top: 4px; color: #6f6058; }
+.option-icon { flex-basis: 40px; height: 40px; border-radius: 9px; background: #f8e8dc; color: #97533d; font-size: 21px; }
+.option-arrow { color: #9d725e; }
+.app-version, .page-footer { color: #78665b; }
+.generator-card, .translation-card, .card-inner { border-color: #e8dcd1; border-radius: 10px; background: #fffefa; box-shadow: none; }
+.generator-card { padding: clamp(18px, 4vw, 28px); }
+.mode-options { gap: 8px; margin-bottom: 20px; }
+.mode-options legend, .input-area > label { color: #55443a; font-size: 14px; }
+.mode-option { border-color: #e8dcd1; }
+.mode-option:has(input:checked) { border-color: #cda995; background: #fcf1e9; }
+.mode-option input { accent-color: #97533d; }
+.mode-copy strong { color: #352b27; }
+.mode-copy small, .field-hint { color: #78665b; font-size: 13px; }
+textarea { border-color: #d9c9bc; color: #352b27; }
+textarea:focus { border-color: #ae7259; box-shadow: 0 0 0 3px rgba(174, 114, 89, .18); }
+.generate-button, .translation-check { background: #8a4732; }
+.generate-button:hover, .translation-check:hover { background: #713a29; }
+.generate-button:focus-visible, .translation-check:focus-visible, .home-option:focus-visible, .practice-card:focus-visible, .card-speech:focus-visible, .lesson-speak:focus-visible, .lesson-section-title:focus-visible { outline-color: #ae7259; }
+.mode-option:focus-within { outline-color: #ae7259; }
+.practice-status, .lesson-status, .translation-number { color: #97533d; }
+.card-speech, .lesson-speak { background: #f8e8dc; color: #97533d; }
+.card-speech:hover, .lesson-speak:hover { background: #f0d7c6; }
+.card-pinyin, .translation-answer p { color: #97533d; }
+.card-meaning, .practice-hint, .translation-feedback { color: #6f6058; }
+.translation-card { padding: 20px; }
+.translation-card label { margin-bottom: 12px; }
+.translation-check { min-height: 44px; }
+.translation-answer { background: #fcf1e9; }
+.translation-answer span { color: #97533d; }
+@media (max-width: 540px) {
+  .app-shell { width: calc(100% - 28px); padding: 32px 0 32px; }
+  .back-link { margin-bottom: 24px; }
+  .page-header { margin-bottom: 28px; }
+  .home-option { padding: 14px; }
+  .translation-card { padding: 16px; }
+}
+
+/* Consistent navigation, forms and exercise cards. */
+.home-option { min-height: 72px; }
+.home-option > span:nth-child(2), .translation-list-copy { min-width: 0; }
+.home-option strong { font-size: 16px; line-height: 1.4; }
+.home-option small { font-size: 13px; }
+.translation-date-badge { display: grid; flex: 0 0 40px; height: 40px; place-items: center; border-radius: 9px; background: #f8e8dc; color: #97533d; font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.translation-date-badge[data-color="1"] { background: #f4e5cd; color: #805620; }
+.translation-date-badge[data-color="2"] { background: #e6eee0; color: #496743; }
+.translation-date-badge[data-color="3"] { background: #e2edf0; color: #3a6370; }
+.translation-date-badge[data-color="4"] { background: #ede7f2; color: #675574; }
+.translation-date-badge[data-color="5"] { background: #f4e2e3; color: #875254; }
+.translation-list-copy { display: grid; gap: 3px; }
+.translation-list-copy small { margin: 0; }
+.generator-card { padding: 20px; }
+.mode-options legend, .input-area > label { margin-bottom: 10px; }
+.mode-option { align-items: center; min-height: 64px; padding: 12px 14px; }
+.mode-option input { flex: 0 0 18px; width: 18px; height: 18px; margin: 0; }
+.mode-copy strong { font-size: 15px; }
+textarea { font-family: inherit; font-size: 16px; }
+.translation-cards { gap: 12px; }
+.translation-card { padding: 20px; }
+.translation-card label { gap: 6px; }
+.translation-card label strong { color: #352b27; font-size: 16px; line-height: 1.5; }
+.translation-number { font-size: 12px; letter-spacing: .06em; }
+textarea.translation-input { min-height: 56px; background: #fff; }
+.translation-check { padding: 10px 18px; }
+.translation-answer { margin-top: 12px; padding: 14px; }
+.translation-answer strong { font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.practice-status { margin: 0 0 12px; text-align: left; }
+.card-inner { min-height: clamp(220px, 55vw, 300px); }
+.practice-hint { margin: 14px 0; }
+/* Keep the exercise detail compact without shrinking the text or tap target. */
+.translation-cards { gap: 8px; }
+.translation-card { padding: 14px 16px; }
+.translation-card label { gap: 3px; margin-bottom: 8px; }
+textarea.translation-input { min-height: 44px; padding: 8px 12px; }
+.translation-check { position: relative; min-height: 32px; margin-top: 8px; padding: 5px 10px; font-size: 13px; }
+@media (pointer: coarse) { .translation-check::after { position: absolute; inset: -6px 0; content: ''; } }
+.translation-answer { gap: 3px; margin-top: 8px; padding: 10px 12px; }
+.translation-feedback { margin-top: 6px; }
+@media (max-width: 540px) {
+  .home-option { min-height: 68px; }
+  .generator-card { padding: 16px; }
+  .translation-card { padding: 12px 14px; }
+  .mode-option { padding: 12px; }
+}
+
+/* Soft clay surfaces shared by the learning tools. */
+:root, body { background: #fbf3e9; }
+.home-options, .translation-cards { gap: 12px; }
+.home-option, .generator-card, .translation-card, .card-inner {
+  border: 2px solid #f0e3d9;
+  border-radius: 18px;
+  background: #fffdf9;
+  box-shadow: 0 4px 0 #eadbd0, 0 8px 18px rgba(124, 83, 62, .06), inset 0 2px 0 #fff;
+}
+.home-option:hover { background: #fff8f0; border-color: #e3c4b3; }
+.option-icon, .translation-date-badge {
+  border-radius: 11px;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .7), 0 3px 0 rgba(116, 89, 73, .12);
+}
+.mode-option { border: 2px solid #f0e3d9; border-radius: 14px; }
+.mode-option:has(input:checked) { border-color: #d4ae98; background: #fcf1e9; }
+textarea { border-radius: 12px; }
+.generate-button, .translation-check {
+  border-radius: 12px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .18), 0 3px 0 #683625;
+}
+.generate-button:active, .translation-check:active { transform: translateY(2px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .18), 0 1px 0 #683625; }
+.card-speech { box-shadow: inset 0 2px 1px rgba(255, 255, 255, .7), 0 3px 0 #ead2c2; }
+.translation-answer { border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .generate-button, .translation-check { transition: none; }
+}
+
+/* Friendly, compact page headers. */
+h1 { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; letter-spacing: -.03em; }
+.back-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #eedcd0; border-radius: 999px; background: #fff9f3; color: #87513e; }
+.back-link:hover { background: #fbeee2; text-decoration: none; }
+.back-link:focus-visible { outline: 3px solid #ae7259; outline-offset: 3px; }
