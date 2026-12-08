@@ -206,4 +206,27 @@ async function show() {
     status.textContent = 'Không thể tải bài tập. Vui lòng kiểm tra dữ liệu và thử lại.';
   }
 }
+// A cached history entry can contain outdated progress. Update only the badges
+// so the browser can keep the user's scroll position and the existing list.
+window.addEventListener('pageshow', async event => {
+  if (id !== null || !event.persisted) return;
+  const progress = await loadProgress();
+  if (!progress) return;
+  content.querySelectorAll('.home-option').forEach(link => {
+    const exerciseId = new URL(link.href).searchParams.get('id');
+    const done = progress.has(exerciseId);
+    link.classList.toggle('is-done', done);
+    const heading = link.querySelector('.translation-list-heading');
+    if (!heading) return;
+    const mark = heading.querySelector('.translation-done-mark');
+    if (done && !mark) {
+      const badge = document.createElement('span');
+      badge.className = 'translation-done-mark';
+      badge.textContent = '✓ Xong';
+      heading.append(badge);
+    } else if (!done && mark) {
+      mark.remove();
+    }
+  });
+});
 show();
