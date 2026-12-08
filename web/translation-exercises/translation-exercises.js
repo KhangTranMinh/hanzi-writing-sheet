@@ -179,9 +179,12 @@ async function show() {
         text.className = 'translation-list-copy';
         const label = document.createElement('strong');
         label.textContent = `Ngày ${match[3]}/${match[2]}/${match[1]}`;
+        const heading = document.createElement('span');
+        heading.className = 'translation-list-heading';
+        heading.append(label);
         const detail = document.createElement('small');
         detail.textContent = `Tạo lúc ${match[4]}:${match[5]}:${match[6]}${match[7] ? ` · Bản ${match[7]}` : ''}`;
-        text.append(label, detail);
+        text.append(heading, detail);
         const arrow = document.createElement('span');
         arrow.className = 'option-arrow';
         arrow.setAttribute('aria-hidden', 'true');
@@ -190,8 +193,8 @@ async function show() {
           link.classList.add('is-done');
           const mark = document.createElement('span');
           mark.className = 'translation-done-mark';
-          mark.textContent = '✓ Đã dịch xong';
-          text.append(mark);
+          mark.textContent = '✓ Xong';
+          heading.append(mark);
         }
         link.append(badge, text, arrow);
         list.append(link);
