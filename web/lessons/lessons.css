@@ -5,13 +5,14 @@
 .lessons-page .lesson-section[open] { border-color: #cda995; }
 .lessons-page .lesson-section-title { min-height: 60px; padding: 12px 16px; }
 .lessons-page .lesson-section-label { display: flex; min-width: 0; align-items: center; gap: 12px; }
-.lessons-page .lesson-section-label > span:last-child { display: grid; grid-template-columns: 70px auto; align-items: baseline; gap: 10px; }
+.lessons-page .lesson-section-label > span:last-child { display: grid; grid-template-columns: max-content max-content; align-items: center; justify-items: start; gap: 16px; text-align: left; }
 .lessons-page .lesson-section-number { display: grid; flex: 0 0 32px; height: 32px; place-items: center; border-radius: 8px; background: #f8e8dc; color: #97533d; font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; }
 .lessons-page .lesson-section-number[data-color="1"] { background: #dcebf5; color: #315e78; }
 .lessons-page .lesson-section-number[data-color="2"] { background: #e6eee0; color: #496743; }
 .lessons-page .lesson-section-number[data-color="3"] { background: #e2edf0; color: #3a6370; }
 .lessons-page .lesson-section-number[data-color="4"] { background: #ede7f2; color: #675574; }
 .lessons-page .lesson-section-number[data-color="5"] { background: #f4e2e3; color: #875254; }
+.lessons-page .lesson-section-title strong, .lessons-page .lesson-section-title small { line-height: 32px; white-space: nowrap; }
 .lessons-page .lesson-section-title strong { color: #3d302b; font-size: 17px; }
 .lessons-page .lesson-section-title small { margin: 0; color: #78665b; font-size: 14px; }
 .lessons-page .lesson-section-title::after { content: ''; width: 8px; height: 8px; flex: 0 0 8px; margin: 0 3px 4px; border-right: 2px solid #9d725e; border-bottom: 2px solid #9d725e; transform: rotate(45deg); }
