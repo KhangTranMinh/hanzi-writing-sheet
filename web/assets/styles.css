@@ -9,6 +9,8 @@
 
 * { box-sizing: border-box; }
 
+a, button, summary, label { -webkit-tap-highlight-color: transparent; }
+
 body {
   min-height: 100vh;
   margin: 0;
@@ -287,7 +289,9 @@ textarea { border-radius: 12px; }
 
 /* Friendly, compact page headers. */
 h1 { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; letter-spacing: -.03em; }
-.back-link { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border: 1px solid #eedcd0; border-radius: 999px; background: #fff9f3; color: #87513e; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid #eedcd0; border-radius: 999px; background: #fff9f3; color: #87513e; }
+/* Arrow Left by Font Awesome, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ */
+.back-link::before { --back-arrow-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'%3E%3Cpath d='M73.4 297.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L173.3 352H544c17.7 0 32-14.3 32-32s-14.3-32-32-32H173.3l105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z'/%3E%3C/svg%3E") center / contain no-repeat; content: ''; flex: 0 0 1em; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--back-arrow-mask); mask: var(--back-arrow-mask); }
 .back-link:hover { background: #fbeee2; text-decoration: none; }
 .back-link:focus-visible { outline: 3px solid #ae7259; outline-offset: 3px; }
 

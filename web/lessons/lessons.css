@@ -50,7 +50,7 @@
 .lessons-page .lesson-section[open] { border-color: #e3c4b3; }
 .lessons-page .lesson-section-number {
   border-radius: 11px;
-  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .7), 0 3px 0 rgba(116, 89, 73, .12);
+  box-shadow: 0 3px 0 rgba(116, 89, 73, .12);
 }
 .lessons-page .lesson-section-title { transition: background .15s ease; }
 .lessons-page .lesson-section-title:hover { background: #fff8f0; }

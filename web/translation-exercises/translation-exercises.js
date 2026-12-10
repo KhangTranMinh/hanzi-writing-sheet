@@ -147,7 +147,7 @@ async function show() {
       document.querySelector('#page-description').textContent = `${dateLabel(id)} · ${data.exercises.length} câu`;
       const back = document.querySelector('#back-link');
       back.href = './';
-      back.textContent = '← Danh sách bài tập';
+      back.textContent = 'Danh sách bài tập';
       if (!data.exercises.length) { status.textContent = 'Bài tập này chưa có câu hỏi.'; return; }
       const cards = document.createElement('div');
       cards.className = 'translation-cards';

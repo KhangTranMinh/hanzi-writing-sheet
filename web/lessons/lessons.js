@@ -69,7 +69,7 @@ async function show() {
       title.textContent = `Phần ${Number(part)} · Bài ${Number(lesson)}`;
       description.textContent = 'Chữ Hán, pinyin và nghĩa của bài học.';
       back.href = `?part=${part}`;
-      back.textContent = '← Danh sách bài học';
+      back.textContent = 'Danh sách bài học';
       const data = await loadJSON(`../data/lessons/${part}-${lesson}.json`);
       if (!data || typeof data.title !== 'string' || !data.title.trim()) throw new Error('Dữ liệu bài học không hợp lệ.');
       title.textContent = `Bài ${Number(lesson)} · ${data.title}`;
