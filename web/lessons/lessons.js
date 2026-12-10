@@ -49,7 +49,6 @@ function link(label, href, detail) {
   const arrow = document.createElement('span');
   arrow.className = 'option-arrow';
   arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '→';
   a.append(text, arrow);
   return a;
 }
