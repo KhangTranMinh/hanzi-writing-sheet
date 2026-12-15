@@ -1,0 +1,105 @@
+{
+  "created_at": "15/12/2026 17:15:02 (Asia/Ho_Chi_Minh)",
+  "exercises": [
+    {
+      "question": "Bạn sao vậy? Bạn bị sốt à?",
+      "hanzi": "你怎么了？你发烧了吗？",
+      "pinyin": "Nǐ zěn me le? Nǐ fā shāo le ma?"
+    },
+    {
+      "question": "Sáng hôm qua tôi bị sốt.",
+      "hanzi": "昨天早上我发烧了。",
+      "pinyin": "Zuó tiān zǎo shang wǒ fā shāo le."
+    },
+    {
+      "question": "Hôm nay em gái tôi đau bụng.",
+      "hanzi": "今天我妹妹肚子疼。",
+      "pinyin": "Jīn tiān wǒ mèi mei dù zi téng."
+    },
+    {
+      "question": "Đầu bạn còn đau không?",
+      "hanzi": "你的头还疼吗？",
+      "pinyin": "Nǐ de tóu hái téng ma?"
+    },
+    {
+      "question": "Hôm qua cô ấy đến bệnh viện cùng mẹ.",
+      "hanzi": "昨天她跟妈妈去了医院。",
+      "pinyin": "Zuó tiān tā gēn mā ma qù le yī yuàn."
+    },
+    {
+      "question": "Chiều nay bạn có thể đi bệnh viện cùng tôi không?",
+      "hanzi": "今天下午你可以跟我一起去医院吗？",
+      "pinyin": "Jīn tiān xià wǔ nǐ kě yǐ gēn wǒ yì qǐ qù yī yuàn ma?"
+    },
+    {
+      "question": "Mời bạn ngồi, tôi sẽ đo thân nhiệt cho bạn.",
+      "hanzi": "请坐，我给你量体温。",
+      "pinyin": "Qǐng zuò, wǒ gěi nǐ liáng tǐ wēn."
+    },
+    {
+      "question": "Mẹ tôi đến hiệu thuốc mua thuốc.",
+      "hanzi": "我妈妈去药店买药。",
+      "pinyin": "Wǒ mā ma qù yào diàn mǎi yào."
+    },
+    {
+      "question": "Hôm qua mẹ mua thuốc cho tôi.",
+      "hanzi": "昨天妈妈给我买药了。",
+      "pinyin": "Zuó tiān mā ma gěi wǒ mǎi yào le."
+    },
+    {
+      "question": "Hôm nay tôi muốn xin nghỉ.",
+      "hanzi": "我今天想请假。",
+      "pinyin": "Wǒ jīn tiān xiǎng qǐng jià."
+    },
+    {
+      "question": "Sáng nay anh ấy đã xin nghỉ.",
+      "hanzi": "今天早上他请假了。",
+      "pinyin": "Jīn tiān zǎo shang tā qǐng jià le."
+    },
+    {
+      "question": "Cô ấy mua ba bó hoa.",
+      "hanzi": "她买了三束花。",
+      "pinyin": "Tā mǎi le sān shù huā."
+    },
+    {
+      "question": "Chiều nay bạn đến đây được không?",
+      "hanzi": "今天下午你可以来这里吗？",
+      "pinyin": "Jīn tiān xià wǔ nǐ kě yǐ lái zhè lǐ ma?"
+    },
+    {
+      "question": "Bạn tôi đến rồi, tôi rất vui.",
+      "hanzi": "我的朋友来了，我很开心。",
+      "pinyin": "Wǒ de péng you lái le, wǒ hěn kāi xīn."
+    },
+    {
+      "question": "Chị gái nấu cháo cho tôi.",
+      "hanzi": "姐姐给我煮粥。",
+      "pinyin": "Jiě jie gěi wǒ zhǔ zhōu."
+    },
+    {
+      "question": "Bố tôi muốn nấu súp cho mẹ.",
+      "hanzi": "我爸爸想给妈妈煮汤。",
+      "pinyin": "Wǒ bà ba xiǎng gěi mā ma zhǔ tāng."
+    },
+    {
+      "question": "Tôi muốn uống ít cà phê hơn.",
+      "hanzi": "我想少喝咖啡。",
+      "pinyin": "Wǒ xiǎng shǎo hē kā fēi."
+    },
+    {
+      "question": "Bạn đã đo thân nhiệt chưa?",
+      "hanzi": "你量体温了吗？",
+      "pinyin": "Nǐ liáng tǐ wēn le ma?"
+    },
+    {
+      "question": "Bây giờ bạn nên nghỉ ngơi.",
+      "hanzi": "你现在应该休息。",
+      "pinyin": "Nǐ xiàn zài yīng gāi xiū xi."
+    },
+    {
+      "question": "Tôi không sao, cảm ơn bạn.",
+      "hanzi": "我没事，谢谢你。",
+      "pinyin": "Wǒ méi shì, xiè xie nǐ."
+    }
+  ]
+}

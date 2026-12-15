@@ -39,7 +39,7 @@
     {
       "question": "Tôi muốn cùng bạn bè ra ngoài chơi.",
       "hanzi": "我想和朋友一起出去玩儿。",
-      "pinyin": "Wǒ xiǎng hé péng you yī qǐ chū qù wánr."
+      "pinyin": "Wǒ xiǎng hé péng you yì qǐ chū qù wánr."
     },
     {
       "question": "Tôi có thể mượn máy tính của anh trai không?",
@@ -54,7 +54,7 @@
     {
       "question": "Anh trai thích uống nước cola.",
       "hanzi": "哥哥喜欢喝可乐。",
-      "pinyin": "Gē ge xǐ huān hē kě lè."
+      "pinyin": "Gē ge xǐ huan hē kě lè."
     },
     {
       "question": "Bây giờ con có thể chơi trò chơi không?",
@@ -79,7 +79,7 @@
     {
       "question": "Chị gái và anh trai đều thích chó.",
       "hanzi": "姐姐和哥哥都喜欢狗。",
-      "pinyin": "Jiě jie hé gē ge dōu xǐ huān gǒu."
+      "pinyin": "Jiě jie hé gē ge dōu xǐ huan gǒu."
     },
     {
       "question": "Ông nội rất khỏe mạnh.",
@@ -89,17 +89,17 @@
     {
       "question": "Bạn muốn uống nước cola hay nước trái cây?",
       "hanzi": "你想喝可乐还是果汁？",
-      "pinyin": "Nǐ xiǎng hē kě lè hái shì guǒ zhī?"
+      "pinyin": "Nǐ xiǎng hē kě lè hái shi guǒ zhī?"
     },
     {
       "question": "Bạn của tôi có một con thỏ.",
       "hanzi": "我的朋友有一只兔子。",
-      "pinyin": "Wǒ de péng you yǒu yī zhī tù zi."
+      "pinyin": "Wǒ de péng you yǒu yì zhī tù zi."
     },
     {
       "question": "Con có thể cùng chị gái đi công viên không?",
       "hanzi": "我可以和姐姐一起去公园吗？",
-      "pinyin": "Wǒ kě yǐ hé jiě jie yī qǐ qù gōng yuán ma?"
+      "pinyin": "Wǒ kě yǐ hé jiě jie yì qǐ qù gōng yuán ma?"
     }
   ]
 }

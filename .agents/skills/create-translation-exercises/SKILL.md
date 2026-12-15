@@ -27,12 +27,12 @@ Save one UTF-8 JSON file in `shared/data/translation-exercises/`. Create the dir
     {
       "question": "Xin chào",
       "hanzi": "你好",
-      "pinyin": "nǐ hǎo"
+      "pinyin": "Nǐ hǎo"
     }
   ]
 }
 ```
 
-The example illustrates the format only; all generated vocabulary must come from the allowed lessons. The Vietnamese must match the Chinese sentence. The pinyin must reflect the readings of the entries used, including neutral tones and tone changes where appropriate. Handle proper names and punctuation appropriately. Tell the user where the file was saved.
+The example illustrates the format only; all generated vocabulary must come from the allowed lessons. The Vietnamese must match the Chinese sentence. Use standard Mainland Mandarin readings for the pinyin, including neutral tones and tone changes where appropriate. Separate every syllable with one space, including syllables within a word. Keep an erhua suffix `-r` attached to its syllable, as in `nǚ háir`. Capitalize sentence starts and proper names, and place punctuation next to the preceding syllable. Tell the user where the file was saved.
 
 After saving, validate the JSON, count, and vocabulary against all lessons with `python3 .agents/skills/create-translation-exercises/scripts/lessons.py check <file> --count <number>`. Correct any failures. The script does not verify naturalness, pinyin, or meaning, so review those separately. If the vocabulary cannot support natural sentences or the requested number of sentences, provide only valid examples and explain the limitation; do not introduce outside vocabulary.
