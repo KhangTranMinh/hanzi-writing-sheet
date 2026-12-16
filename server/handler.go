@@ -2,9 +2,11 @@ package main
 
 import (
 	"encoding/json"
+	"io"
 	"log/slog"
 	"net/http"
 	"regexp"
+	"strings"
 	"time"
 )
 
@@ -59,6 +61,34 @@ func newHandler(s *store, logger *slog.Logger) http.Handler {
 		}
 		if err := s.unmark(id); err != nil {
 			logger.Error("unmark", "err", err)
+			writeError(w, http.StatusInternalServerError, "internal", "internal error")
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+	mux.HandleFunc("GET /api/practice-results", func(w http.ResponseWriter, _ *http.Request) {
+		results, err := s.practiceResults()
+		if err != nil {
+			logger.Error("list practice results", "err", err)
+			writeError(w, http.StatusInternalServerError, "internal", "internal error")
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"results": results})
+	})
+	mux.HandleFunc("PUT /api/practice-results", func(w http.ResponseWriter, r *http.Request) {
+		var result struct {
+			Hanzi   string `json:"hanzi"`
+			Correct *bool  `json:"correct"`
+		}
+		decoder := json.NewDecoder(r.Body)
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&result); err != nil || decoder.Decode(new(json.RawMessage)) != io.EOF ||
+			result.Hanzi == "" || result.Hanzi != strings.TrimSpace(result.Hanzi) || result.Correct == nil {
+			writeError(w, http.StatusBadRequest, "invalid_result", "expected a card and a correct/incorrect result")
+			return
+		}
+		if err := s.savePracticeResult(result.Hanzi, *result.Correct); err != nil {
+			logger.Error("save practice result", "err", err)
 			writeError(w, http.StatusInternalServerError, "internal", "internal error")
 			return
 		}

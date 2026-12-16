@@ -1,9 +1,15 @@
 (() => {
   "use strict";
 
-  // Use "manual" to advance on tap, or "automatic" to advance after 1.5 seconds.
+  // Without the API, advance on tap (manual) or after 1.5 seconds (automatic).
   const ADVANCE_MODE = "manual";
   const AUTO_ADVANCE_DELAY = 1500;
+  const RESULTS_API = "/api/practice-results";
+  const REVEAL_HINT = "Chạm vào thẻ để xem pinyin và nghĩa";
+  const GRADE_HINT = "Chọn Đúng hoặc Sai để tiếp tục";
+  const homeLink = document.querySelector("#practice-home");
+  const header = document.querySelector("#practice-header");
+  const area = document.querySelector("#on-bai");
   const status = document.querySelector("#practice-status");
   const card = document.querySelector("#practice-card");
   const cardWrap = document.querySelector("#card-wrap");
@@ -13,6 +19,18 @@
   const meaning = document.querySelector("#card-meaning");
   const hint = document.querySelector("#practice-hint");
   const retry = document.querySelector("#practice-retry");
+  const retryLabel = document.querySelector("#practice-retry-label");
+  const grading = document.querySelector("#practice-grading");
+  const grades = document.querySelector("#practice-grades");
+  const previous = document.querySelector("#practice-previous");
+  const viewResults = document.querySelector("#practice-view-results");
+  const results = document.querySelector("#ket-qua");
+  const resultsTitle = document.querySelector("#practice-results-title");
+  const summary = document.querySelector("#practice-result-summary");
+  const resultList = document.querySelector("#practice-result-list");
+  const roundResults = new Map();
+  const pendingWrites = new Map();
+  let previousResults = null;
   let items = [];
   let index = 0;
   let revealed = false;
@@ -29,20 +47,22 @@
 
   function showCard() {
     revealed = false;
+    grades.hidden = true;
     card.classList.remove("is-revealed");
     pinyin.setAttribute("aria-hidden", "true");
     meaning.setAttribute("aria-hidden", "true");
-    card.disabled = false;
-    card.setAttribute("aria-label", "Chạm để xem pinyin và nghĩa");
     if (index >= items.length) {
       card.hidden = true;
       cardWrap.hidden = true;
       hint.hidden = true;
+      grading.hidden = true;
       status.textContent = `Đã hoàn thành ${items.length} thẻ!`;
-      retry.textContent = "Luyện lại";
+      retryLabel.textContent = "Luyện lại";
       retry.hidden = false;
+      viewResults.hidden = !previousResults;
       return;
     }
+    card.setAttribute("aria-label", `${items[index].hanzi}. ${REVEAL_HINT}`);
     hanzi.textContent = items[index].hanzi;
     pinyin.textContent = items[index].pinyin;
     meaning.textContent = items[index].meaning;
@@ -52,17 +72,60 @@
     cardWrap.hidden = false;
     speech.hidden = !("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
     hint.hidden = false;
+    hint.textContent = REVEAL_HINT;
+    grading.hidden = !previousResults;
+    if (previousResults) {
+      card.setAttribute("aria-describedby", "practice-previous");
+      const correct = previousResults.get(items[index].hanzi);
+      previous.textContent = correct === undefined ? "Chưa có kết quả" : correct ? "Lần trước đúng" : "Lần trước sai";
+      previous.dataset.correct = correct ?? "";
+    } else {
+      card.removeAttribute("aria-describedby");
+    }
     retry.hidden = true;
   }
 
-  async function start() {
+  async function loadProgress() {
+    try {
+      const response = await fetch(RESULTS_API, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+      if (!response.ok) return null;
+      const { results: saved } = await response.json();
+      if (!saved || typeof saved !== "object" || Array.isArray(saved)) return null;
+      const entries = Object.entries(saved);
+      if (entries.some(([, correct]) => typeof correct !== "boolean")) return null;
+      return new Map(entries);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveResult(hanzi, correct) {
+    const send = () => fetch(RESULTS_API, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ hanzi, correct }),
+      keepalive: true,
+    });
+    // Keep consecutive scores for the same card in order within this tab.
+    const request = (pendingWrites.get(hanzi) ?? Promise.resolve()).then(send).catch(() => {});
+    pendingWrites.set(hanzi, request);
+    void request.then(() => {
+      if (pendingWrites.get(hanzi) === request) pendingWrites.delete(hanzi);
+    });
+  }
+
+  async function start(moveFocus = false) {
     clearTimeout(timer);
+    roundResults.clear();
     card.classList.remove("card-exit", "card-enter");
     card.hidden = true;
     cardWrap.hidden = true;
     hint.hidden = true;
+    grading.hidden = true;
     retry.hidden = true;
+    viewResults.hidden = true;
     status.textContent = "Đang chuẩn bị thẻ…";
+    const progress = loadProgress();
     try {
       const catalogResponse = await fetch("../lessons/index.json", { cache: "no-cache" });
       if (!catalogResponse.ok) throw new Error("Không tải được danh sách bài học.");
@@ -106,16 +169,20 @@
         return true;
       }));
       index = 0;
+      previousResults = await progress;
       showCard();
+      if (moveFocus) card.focus();
     } catch (error) {
       status.textContent = error instanceof SyntaxError ? "File danh sách luyện tập không phải JSON hợp lệ." : (error.message || "Không thể chuẩn bị thẻ.");
-      retry.textContent = "Thử lại";
+      retryLabel.textContent = "Thử lại";
       retry.hidden = false;
+      if (moveFocus) retry.focus();
     }
   }
 
   function advance() {
     clearTimeout(timer);
+    grades.hidden = true;
     card.classList.remove("card-enter");
     card.classList.add("card-exit");
   }
@@ -123,27 +190,44 @@
   card.addEventListener("click", () => {
     if (card.classList.contains("card-exit")) return;
     if (revealed) {
-      advance();
+      if (!previousResults) advance();
       return;
     }
     revealed = true;
     card.classList.add("is-revealed");
     pinyin.setAttribute("aria-hidden", "false");
     meaning.setAttribute("aria-hidden", "false");
-    card.setAttribute("aria-label", `Pinyin: ${items[index].pinyin}.${items[index].meaning ? ` Nghĩa: ${items[index].meaning}.` : ""} Chạm để chuyển thẻ tiếp theo`);
-    hint.textContent = ADVANCE_MODE === "automatic"
-      ? "Chạm để chuyển ngay, hoặc chờ thẻ tiếp theo…"
-      : "Chạm vào thẻ để tiếp tục";
-    if (ADVANCE_MODE === "automatic") timer = setTimeout(advance, AUTO_ADVANCE_DELAY);
+    const item = items[index];
+    const answer = `${item.hanzi}. Pinyin: ${item.pinyin}.${item.meaning ? ` Nghĩa: ${item.meaning}.` : ""}`;
+    if (previousResults) {
+      card.setAttribute("aria-label", `${answer} ${GRADE_HINT}`);
+      hint.textContent = GRADE_HINT;
+      grades.hidden = false;
+    } else {
+      card.setAttribute("aria-label", `${answer} Chạm để chuyển thẻ tiếp theo`);
+      hint.textContent = ADVANCE_MODE === "automatic"
+        ? "Chạm để chuyển ngay, hoặc chờ thẻ tiếp theo…"
+        : "Chạm vào thẻ để tiếp tục";
+      if (ADVANCE_MODE === "automatic") timer = setTimeout(advance, AUTO_ADVANCE_DELAY);
+    }
+  });
+  grades.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-correct]");
+    if (!button || grades.hidden || !revealed) return;
+    const { hanzi } = items[index];
+    const correct = button.dataset.correct === "true";
+    roundResults.set(hanzi, correct);
+    saveResult(hanzi, correct);
+    advance();
   });
   card.addEventListener("animationend", (event) => {
     if (event.target !== card) return;
     if (event.animationName === "card-exit") {
       card.classList.remove("card-exit");
       index++;
-      hint.textContent = "Chạm vào thẻ để xem pinyin và nghĩa";
       showCard();
       if (!card.hidden) card.classList.add("card-enter");
+      if (previousResults) (card.hidden ? viewResults : card).focus();
     } else if (event.animationName === "card-enter") {
       card.classList.remove("card-enter");
     }
@@ -155,6 +239,47 @@
     utterance.lang = "zh-CN";
     window.speechSynthesis.speak(utterance);
   });
-  retry.addEventListener("click", start);
+  function updateView() {
+    const showResults = location.hash === "#ket-qua" && !viewResults.hidden;
+    if (location.hash === "#ket-qua" && !showResults) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    homeLink.hidden = showResults;
+    header.hidden = showResults;
+    area.hidden = showResults;
+    results.hidden = !showResults;
+    if (!showResults) return;
+
+    const list = document.createDocumentFragment();
+    const sorted = [...items].sort((a, b) => Number(roundResults.get(a.hanzi)) - Number(roundResults.get(b.hanzi)));
+    let correctCount = 0;
+    for (const item of sorted) {
+      const correct = roundResults.get(item.hanzi);
+      if (correct) correctCount++;
+      const row = document.createElement("li");
+      const word = document.createElement("strong");
+      const details = document.createElement("span");
+      const grade = document.createElement("span");
+      word.lang = "zh-Hans";
+      word.textContent = item.hanzi;
+      details.textContent = [item.pinyin, item.meaning].filter(Boolean).join(" · ");
+      grade.className = "practice-result-grade";
+      grade.dataset.correct = correct;
+      grade.textContent = correct ? "Đúng" : "Sai";
+      row.append(word, grade, details);
+      list.append(row);
+    }
+    summary.textContent = `${correctCount} đúng · ${roundResults.size - correctCount} sai`;
+    resultList.replaceChildren(list);
+    resultsTitle.focus();
+  }
+
+  retry.addEventListener("click", () => start(true));
+  window.addEventListener("hashchange", () => {
+    const wasShowingResults = !results.hidden;
+    updateView();
+    if (wasShowingResults && results.hidden) viewResults.focus();
+  });
+  updateView();
   start();
 })();

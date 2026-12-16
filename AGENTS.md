@@ -36,3 +36,5 @@
    - After changing `deploy/hanzi.caddy`, the user also runs the "Cập nhật cấu hình Caddy" steps in `deploy/install.md`.
 
 8. Use simplified Chinese characters and standard Mainland Mandarin readings in lessons and translation exercises. In `pinyin` fields, separate syllables with one space, including within a word, to make them easier to read while learning. Apply tone marks and record contextual tone changes where appropriate. Leave neutral-tone syllables unmarked and keep an erhua suffix `-r` attached to the preceding syllable, as in `nǚ háir`. Capitalize the first letter of each sentence and of proper names. Place punctuation next to the preceding syllable. Write `Nǐ zěn me le? Nǐ fā shāo le ma?` for `你怎么了？你发烧了吗？`.
+
+9. Use the [UI UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) when designing, implementing, or reviewing UI changes. If the skill is not installed locally, read the upstream `SKILL.md` and use its relevant references. Follow the existing colors, typography, spacing, and components for the platform you are changing, including the web app's soft clay style.

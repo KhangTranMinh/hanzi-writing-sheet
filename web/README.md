@@ -18,9 +18,9 @@ The worksheet reads cached stroke data from `data/worksheet/` first and fetches 
 
 ## Practice cards
 
-Practice cards are collected from `shared/data/lessons/`, excluding the `0000-0000.json` template. Entries with the same Hanzi are deduplicated before shuffling; the first entry in lesson order supplies the pinyin and meaning. Select a card to reveal its pinyin and meaning, then select it again to move on. Select **Luyện lại** to start a new shuffled round. Serve the folder over HTTP so the browser can load the lessons.
+Practice cards are collected from `shared/data/lessons/`, excluding the `0000-0000.json` template. Entries with the same Hanzi are deduplicated before shuffling; the first entry in lesson order supplies the pinyin and meaning. Select a card to reveal its pinyin and meaning. When `/api/practice-results` is available, select **Đúng** or **Sai** to advance and save the latest result for that card in the background. After finishing, select **Xem kết quả** to review the round. Select **Luyện lại** to start a new shuffled round. Serve the folder over HTTP so the browser can load the lessons.
 
-### Changing how cards advance
+### Changing how cards advance without the API
 
 Open `web/practice/practice.js` and change the `ADVANCE_MODE` constant near the top:
 

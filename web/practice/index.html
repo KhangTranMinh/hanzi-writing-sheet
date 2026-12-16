@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf3e9">
   <title>Ôn bài chữ Hán</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=26.12.15.02">
+  <link rel="stylesheet" href="../assets/styles.css?v=26.12.16.01">
   <script src="../assets/vendor/pinyin-pro/pinyin-pro.min.js" defer></script>
-  <script src="practice.js?v=26.12.15.02" defer></script>
+  <script src="practice.js?v=26.12.16.01" defer></script>
 </head>
 <body>
   <main class="app-shell practice-shell">
-    <a class="back-link" href="../">Trang chủ</a>
-    <header class="page-header">
+    <a id="practice-home" class="back-link" href="../">Trang chủ</a>
+    <header id="practice-header" class="page-header">
       <h1>Ôn bài</h1>
       <p>Đọc chữ Hán, rồi chạm vào thẻ để xem pinyin và nghĩa.</p>
     </header>
-    <section class="practice-area" aria-label="Thẻ luyện tập">
+    <section id="on-bai" class="practice-area" aria-label="Thẻ luyện tập">
       <p id="practice-status" class="practice-status" role="status" aria-live="polite">Đang chuẩn bị thẻ…</p>
       <div id="card-wrap" class="card-wrap" hidden>
       <button id="practice-card" class="practice-card" type="button" hidden aria-label="Chạm để xem pinyin và nghĩa">
@@ -31,7 +31,39 @@
       </button>
       </div>
       <p id="practice-hint" class="practice-hint" hidden>Chạm vào thẻ để xem pinyin và nghĩa</p>
-      <button id="practice-retry" class="generate-button" type="button" hidden>Thử lại</button>
+      <div id="practice-grading" class="practice-grading" hidden>
+        <p id="practice-previous" class="practice-previous"></p>
+        <div id="practice-grades" class="practice-actions" role="group" aria-label="Chấm thẻ" hidden>
+          <!-- Lucide check and x. See ../assets/vendor/lucide/LICENSE. -->
+          <button class="practice-grade" data-correct="true" type="button">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Đúng
+          </button>
+          <button class="practice-grade" data-correct="false" type="button">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            Sai
+          </button>
+        </div>
+      </div>
+      <div class="practice-finish">
+        <!-- Lucide chart-no-axes-column and rotate-ccw. See ../assets/vendor/lucide/LICENSE. -->
+        <a id="practice-view-results" class="generate-button" href="#ket-qua" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg>
+          Xem kết quả
+        </a>
+        <button id="practice-retry" class="generate-button practice-retry" type="button" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span id="practice-retry-label">Thử lại</span>
+        </button>
+      </div>
+    </section>
+    <section id="ket-qua" class="practice-area" aria-labelledby="practice-results-title" hidden>
+      <a class="back-link" href="#on-bai">Quay lại ôn bài</a>
+      <header class="page-header">
+        <h1 id="practice-results-title" tabindex="-1">Kết quả ôn bài</h1>
+        <p id="practice-result-summary"></p>
+      </header>
+      <ul id="practice-result-list" class="practice-result-list"></ul>
     </section>
   </main>
 </body>

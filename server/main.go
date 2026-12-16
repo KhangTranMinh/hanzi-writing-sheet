@@ -1,6 +1,5 @@
-// Command hanzi-api stores which translation exercises are marked as done.
-// It has no authentication: it must listen on 127.0.0.1 behind a reverse
-// proxy (Caddy) that protects the whole site.
+// Command hanzi-api stores translation exercise progress and practice results.
+// Run it on 127.0.0.1 behind the site's Caddy reverse proxy.
 package main
 
 import (

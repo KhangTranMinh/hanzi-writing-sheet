@@ -20,7 +20,11 @@ func openStore(path string) (*store, error) {
 CREATE TABLE IF NOT EXISTS translation_done (
 	exercise_id TEXT PRIMARY KEY,
 	done_at INTEGER NOT NULL
-)`)
+);
+CREATE TABLE IF NOT EXISTS practice_results (
+	hanzi TEXT PRIMARY KEY,
+	correct INTEGER NOT NULL CHECK (correct IN (0, 1))
+);`)
 	if err != nil {
 		db.Close()
 		return nil, err
@@ -64,5 +68,30 @@ RETURNING done_at`, id, now.Unix()).Scan(&at)
 
 func (s *store) unmark(id string) error {
 	_, err := s.db.Exec(`DELETE FROM translation_done WHERE exercise_id = ?`, id)
+	return err
+}
+
+func (s *store) practiceResults() (map[string]bool, error) {
+	rows, err := s.db.Query(`SELECT hanzi, correct FROM practice_results`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	results := map[string]bool{}
+	for rows.Next() {
+		var hanzi string
+		var correct bool
+		if err := rows.Scan(&hanzi, &correct); err != nil {
+			return nil, err
+		}
+		results[hanzi] = correct
+	}
+	return results, rows.Err()
+}
+
+func (s *store) savePracticeResult(hanzi string, correct bool) error {
+	_, err := s.db.Exec(`
+INSERT INTO practice_results (hanzi, correct) VALUES (?, ?)
+ON CONFLICT(hanzi) DO UPDATE SET correct = excluded.correct`, hanzi, correct)
 	return err
 }

@@ -68,6 +68,41 @@ func TestRoutes(t *testing.T) {
 	}
 }
 
+func TestPracticeResults(t *testing.T) {
+	h, _ := testServer(t)
+	const path = "/api/practice-results"
+	checkResults := func(want string) {
+		t.Helper()
+		got := do(h, "GET", path, "")
+		if got.Code != 200 || strings.TrimSpace(got.Body.String()) != want {
+			t.Fatalf("GET results = %d %s, want %s", got.Code, got.Body.String(), want)
+		}
+	}
+	checkResults(`{"results":{}}`)
+	for _, body := range []string{
+		`{"hanzi":"你好","correct":true}`,
+		`{"hanzi":"谢谢","correct":true}`,
+		`{"hanzi":"你好","correct":false}`,
+	} {
+		if got := do(h, "PUT", path, body); got.Code != 204 {
+			t.Fatalf("PUT %s = %d %s", body, got.Code, got.Body.String())
+		}
+	}
+	for _, body := range []string{
+		`{"hanzi":"你好"}`,
+		`{"hanzi":"你好","correct":null}`,
+		`{"hanzi":"你好 ","correct":true}`,
+		`{"hanzi":"","correct":true}`,
+		`{"hanzi":"你好","correct":true} {}`,
+		`{"hanzi":"` + strings.Repeat("字", maxBodyBytes) + `","correct":true}`,
+	} {
+		if got := do(h, "PUT", path, body); got.Code != 400 {
+			t.Fatalf("invalid PUT = %d %s", got.Code, got.Body.String())
+		}
+	}
+	checkResults(`{"results":{"你好":false,"谢谢":true}}`)
+}
+
 func TestStoreKeepsFirstDoneTime(t *testing.T) {
 	_, s := testServer(t)
 	first, err := s.markDone("2026-01-02_03-04-05", time.Unix(1000, 0))
@@ -102,6 +137,9 @@ func TestStorePersists(t *testing.T) {
 	if _, err := s.markDone("2026-01-02_03-04-05", time.Now()); err != nil {
 		t.Fatal(err)
 	}
+	if err := s.savePracticeResult("你好", false); err != nil {
+		t.Fatal(err)
+	}
 	s.Close()
 	s, err = openStore(path)
 	if err != nil {
@@ -110,6 +148,10 @@ func TestStorePersists(t *testing.T) {
 	defer s.Close()
 	if done, _ := s.list(); len(done) != 1 {
 		t.Fatalf("list = %v", done)
+	}
+	results, err := s.practiceResults()
+	if correct, exists := results["你好"]; err != nil || len(results) != 1 || !exists || correct {
+		t.Fatalf("practice results = %v, err = %v", results, err)
 	}
 }
 
@@ -122,12 +164,14 @@ func TestOpenStoreError(t *testing.T) {
 func TestClosedStoreReturns500(t *testing.T) {
 	h, s := testServer(t)
 	s.Close()
-	for _, c := range []struct{ method, path string }{
-		{"GET", "/api/translation-progress"},
-		{"PUT", "/api/translation-progress/2026-12-08_15-46-29"},
-		{"DELETE", "/api/translation-progress/2026-12-08_15-46-29"},
+	for _, c := range []struct{ method, path, body string }{
+		{"GET", "/api/translation-progress", ""},
+		{"PUT", "/api/translation-progress/2026-12-08_15-46-29", ""},
+		{"DELETE", "/api/translation-progress/2026-12-08_15-46-29", ""},
+		{"GET", "/api/practice-results", ""},
+		{"PUT", "/api/practice-results", `{"hanzi":"你好","correct":true}`},
 	} {
-		rec := do(h, c.method, c.path, "")
+		rec := do(h, c.method, c.path, c.body)
 		if rec.Code != 500 || !strings.Contains(rec.Body.String(), `"code":"internal"`) {
 			t.Fatalf("%s %s = %d %s", c.method, c.path, rec.Code, rec.Body.String())
 		}
