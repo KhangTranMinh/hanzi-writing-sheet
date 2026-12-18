@@ -24,4 +24,5 @@ export const lessons: Record<string, Lesson> = {
   "0002-0007": require("../data/lessons/0002-0007.json"),
   "0002-0008": require("../data/lessons/0002-0008.json"),
   "0002-0009": require("../data/lessons/0002-0009.json"),
+  "0002-0010": require("../data/lessons/0002-0010.json"),
 };

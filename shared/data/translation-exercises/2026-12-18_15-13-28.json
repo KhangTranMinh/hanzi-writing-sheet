@@ -1,0 +1,205 @@
+{
+  "created_at": "18/12/2026 15:13:28 (Asia/Ho_Chi_Minh)",
+  "exercises": [
+    {
+      "question": "Bữa sáng tôi muốn ăn cháo và uống trà nóng.",
+      "hanzi": "早饭我要粥和热茶。",
+      "pinyin": "Zǎo fàn wǒ yào zhōu hé rè chá."
+    },
+    {
+      "question": "Bữa trưa hôm nay có cơm, đậu phụ và canh.",
+      "hanzi": "今天午饭有米饭、豆腐和汤。",
+      "pinyin": "Jīn tiān wǔ fàn yǒu mǐ fàn, dòu fu hé tāng."
+    },
+    {
+      "question": "Bạn cùng phòng của tôi là người Canada.",
+      "hanzi": "我的室友是加拿大人。",
+      "pinyin": "Wǒ de shì yǒu shì Jiā ná dà rén."
+    },
+    {
+      "question": "Bạn học mới của cô ấy là người Hàn Quốc à?",
+      "hanzi": "她的新同学是韩国人吗？",
+      "pinyin": "Tā de xīn tóng xué shì Hán guó rén ma?"
+    },
+    {
+      "question": "Bác sĩ ở bệnh viện này biết nói tiếng Anh.",
+      "hanzi": "这个医院的医生会说英文。",
+      "pinyin": "Zhè ge yī yuàn de yī shēng huì shuō Yīng wén."
+    },
+    {
+      "question": "Bố của bạn là luật sư hay giáo viên?",
+      "hanzi": "你的爸爸是律师还是老师？",
+      "pinyin": "Nǐ de bà ba shì lǜ shī hái shi lǎo shī?"
+    },
+    {
+      "question": "Em gái tôi thích học môn âm nhạc.",
+      "hanzi": "我妹妹喜欢上音乐课。",
+      "pinyin": "Wǒ mèi mei xǐ huan shàng yīn yuè kè."
+    },
+    {
+      "question": "Hôm nay sinh viên đại học có tiết toán à?",
+      "hanzi": "大学生今天有数学课吗？",
+      "pinyin": "Dà xué shēng jīn tiān yǒu shù xué kè ma?"
+    },
+    {
+      "question": "Con trai cô ấy là học sinh trung học, đúng không?",
+      "hanzi": "她的儿子是中学生，对不对？",
+      "pinyin": "Tā de ér zi shì zhōng xué shēng, duì bu duì?"
+    },
+    {
+      "question": "Con gái tôi cũng thích nghe nhạc pop.",
+      "hanzi": "我的女儿也喜欢听流行音乐。",
+      "pinyin": "Wǒ de nǚ ér yě xǐ huan tīng liú xíng yīn yuè."
+    },
+    {
+      "question": "Anh trai tôi thường đến hiệu sách mua sách tiếng Hàn.",
+      "hanzi": "我哥哥常常去书店买韩文书。",
+      "pinyin": "Wǒ gē ge cháng cháng qù shū diàn mǎi Hán wén shū."
+    },
+    {
+      "question": "Tôi không hay mua đồ ăn vặt ở siêu thị.",
+      "hanzi": "我不常在超市买零食。",
+      "pinyin": "Wǒ bù cháng zài chāo shì mǎi líng shí."
+    },
+    {
+      "question": "Cho tôi hai ly trà xanh, đừng thêm đá.",
+      "hanzi": "我要两杯绿茶，别放冰。",
+      "pinyin": "Wǒ yào liǎng bēi lǜ chá, bié fàng bīng."
+    },
+    {
+      "question": "Khi uống cà phê, bạn có thêm sữa không?",
+      "hanzi": "你喝咖啡的时候放牛奶吗？",
+      "pinyin": "Nǐ hē kā fēi de shí hou fàng niú nǎi ma?"
+    },
+    {
+      "question": "Ví và điện thoại của bạn ở đây.",
+      "hanzi": "你的钱包和手机在这里。",
+      "pinyin": "Nǐ de qián bāo hé shǒu jī zài zhè lǐ."
+    },
+    {
+      "question": "Bạn mua vé tàu ở ga này à?",
+      "hanzi": "你在这个火车站买车票吗？",
+      "pinyin": "Nǐ zài zhè ge huǒ chē zhàn mǎi chē piào ma?"
+    },
+    {
+      "question": "Chiều nay tôi có tiết lịch sử.",
+      "hanzi": "今天下午我有历史课。",
+      "pinyin": "Jīn tiān xià wǔ wǒ yǒu lì shǐ kè."
+    },
+    {
+      "question": "Các bạn học đều thích giáo viên tiếng Trung mới.",
+      "hanzi": "同学都喜欢新中文老师。",
+      "pinyin": "Tóng xué dōu xǐ huan xīn Zhōng wén lǎo shī."
+    },
+    {
+      "question": "Sáng thứ Bảy, tôi chạy bộ ở công viên cùng bạn mình.",
+      "hanzi": "星期六早上我跟朋友一起在公园跑步。",
+      "pinyin": "Xīng qī liù zǎo shang wǒ gēn péng you yì qǐ zài gōng yuán pǎo bù."
+    },
+    {
+      "question": "Bạn thích chơi bóng rổ hay bơi hơn?",
+      "hanzi": "你比较喜欢打篮球还是游泳？",
+      "pinyin": "Nǐ bǐ jiào xǐ huan dǎ lán qiú hái shi yóu yǒng?"
+    },
+    {
+      "question": "Ghế sofa trong phòng khách rất thoải mái.",
+      "hanzi": "客厅的沙发很舒服。",
+      "pinyin": "Kè tīng de shā fā hěn shū fu."
+    },
+    {
+      "question": "Căn hộ của cô ấy có hai phòng ngủ.",
+      "hanzi": "她的公寓有两个卧室。",
+      "pinyin": "Tā de gōng yù yǒu liǎng ge wò shì."
+    },
+    {
+      "question": "Mùa thu tôi muốn đến Bắc Kinh thăm Vạn Lý Trường Thành.",
+      "hanzi": "秋天我想去北京看长城。",
+      "pinyin": "Qiū tiān wǒ xiǎng qù Běi jīng kàn Cháng chéng."
+    },
+    {
+      "question": "Vé vào Cố Cung có đắt không?",
+      "hanzi": "故宫的门票贵吗？",
+      "pinyin": "Gù gōng de mén piào guì ma?"
+    },
+    {
+      "question": "Cuối tuần đi tàu điện ngầm đến bảo tàng nhé!",
+      "hanzi": "周末坐地铁去博物馆吧！",
+      "pinyin": "Zhōu mò zuò dì tiě qù bó wù guǎn ba!"
+    },
+    {
+      "question": "Bạn muốn ăn bỏng ngô hay ăn bánh ngọt lúc xem phim?",
+      "hanzi": "看电影的时候，你想吃爆米花还是吃蛋糕？",
+      "pinyin": "Kàn diàn yǐng de shí hou, nǐ xiǎng chī bào mǐ huā hái shi chī dàn gāo?"
+    },
+    {
+      "question": "Khi nấu ăn, hãy rửa rau trước.",
+      "hanzi": "做饭的时候请先洗蔬菜。",
+      "pinyin": "Zuò fàn de shí hou qǐng xiān xǐ shū cài."
+    },
+    {
+      "question": "Đừng cho thêm muối vào món canh này.",
+      "hanzi": "这个汤别放盐了。",
+      "pinyin": "Zhè ge tāng bié fàng yán le."
+    },
+    {
+      "question": "Bạn cùng lớp của tôi biết chơi guitar và biết hát.",
+      "hanzi": "我的同学会弹吉他，也会唱歌。",
+      "pinyin": "Wǒ de tóng xué huì tán jí tā, yě huì chàng gē."
+    },
+    {
+      "question": "Chiều mai bạn có thể luyện tiếng Pháp cùng tôi không?",
+      "hanzi": "明天下午你可以跟我一起练习法语吗？",
+      "pinyin": "Míng tiān xià wǔ nǐ kě yǐ gēn wǒ yì qǐ liàn xí Fǎ yǔ ma?"
+    },
+    {
+      "question": "Tôi có thể mượn máy tính của chị không?",
+      "hanzi": "我可以借姐姐的电脑吗？",
+      "pinyin": "Wǒ kě yǐ jiè jiě jie de diàn nǎo ma?"
+    },
+    {
+      "question": "Chị gái tôi cũng muốn nuôi một con thỏ.",
+      "hanzi": "我姐姐也想养一只兔子。",
+      "pinyin": "Wǒ jiě jie yě xiǎng yǎng yì zhī tù zi."
+    },
+    {
+      "question": "Bạn cùng phòng đang dọn phòng khách.",
+      "hanzi": "室友在打扫客厅。",
+      "pinyin": "Shì yǒu zài dǎ sǎo kè tīng."
+    },
+    {
+      "question": "Đừng vứt những chiếc đũa và thìa đó đi.",
+      "hanzi": "别扔掉那些筷子和勺子。",
+      "pinyin": "Bié rēng diào nà xiē kuài zi hé sháo zi."
+    },
+    {
+      "question": "Chị gái tôi đang đọc báo trong phòng khách.",
+      "hanzi": "我姐姐在客厅看报纸。",
+      "pinyin": "Wǒ jiě jie zài kè tīng kàn bào zhǐ."
+    },
+    {
+      "question": "Em gái đang ngủ, đừng chơi đàn vĩ cầm.",
+      "hanzi": "妹妹在睡觉，别拉小提琴。",
+      "pinyin": "Mèi mei zài shuì jiào, bié lā xiǎo tí qín."
+    },
+    {
+      "question": "Hôm qua anh trai tôi bị sốt, sáng nay anh ấy đi bệnh viện.",
+      "hanzi": "昨天我哥哥发烧了，今天早上他去了医院。",
+      "pinyin": "Zuó tiān wǒ gē ge fā shāo le, jīn tiān zǎo shang tā qù le yī yuàn."
+    },
+    {
+      "question": "Bạn còn đau bụng à?",
+      "hanzi": "你的肚子还疼吗？",
+      "pinyin": "Nǐ de dù zi hái téng ma?"
+    },
+    {
+      "question": "Chủ nhật tôi muốn mời bạn học đến ăn bánh sinh nhật.",
+      "hanzi": "星期天我想邀请同学来吃生日蛋糕。",
+      "pinyin": "Xīng qī tiān wǒ xiǎng yāo qǐng tóng xué lái chī shēng rì dàn gāo."
+    },
+    {
+      "question": "Mẹ đã mua bóng bay và nước trái cây cho buổi tiệc sinh nhật của tôi.",
+      "hanzi": "妈妈给我的生日派对买了气球和果汁。",
+      "pinyin": "Mā ma gěi wǒ de shēng rì pài duì mǎi le qì qiú hé guǒ zhī."
+    }
+  ]
+}
