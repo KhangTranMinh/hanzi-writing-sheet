@@ -3,6 +3,8 @@ const status = document.querySelector('#lesson-status');
 const title = document.querySelector('#page-title');
 const description = document.querySelector('#page-description');
 const back = document.querySelector('#back-link');
+const detailsControl = document.querySelector('#lesson-details-control');
+const detailsSwitch = document.querySelector('#lesson-details-switch');
 const params = new URLSearchParams(location.search);
 const part = params.get('part');
 const lesson = params.get('lesson');
@@ -55,6 +57,7 @@ async function show() {
       if (!cards.length) { status.textContent = 'Bài học này chưa có thẻ.'; return; }
       const grid = document.createElement('div');
       grid.className = 'lesson-cards';
+      grid.id = 'lesson-cards';
       cards.forEach(card => {
         const article = document.createElement('article');
         article.className = 'lesson-card';
@@ -73,7 +76,16 @@ async function show() {
         article.append(button);
         grid.append(article);
       });
+      const details = grid.querySelectorAll('.lesson-pinyin, .lesson-meaning');
+      const updateDetails = () => {
+        const hidden = !detailsSwitch.checked;
+        grid.classList.toggle('details-hidden', hidden);
+        details.forEach(item => item.setAttribute('aria-hidden', String(hidden)));
+      };
+      detailsSwitch.addEventListener('change', updateDetails);
+      updateDetails();
       content.append(grid);
+      detailsControl.hidden = false;
     } else {
       const catalog = await loadJSON('index.json');
       if (!Array.isArray(catalog) || catalog.some(id => typeof id !== 'string' || !/^\d{4}-\d{4}$/.test(id))) throw new Error('Danh sách bài học không hợp lệ.');

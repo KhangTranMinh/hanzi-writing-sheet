@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf3e9">
   <title>Bài học chữ Hán</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=26.12.18.02">
-  <link rel="stylesheet" href="lessons.css?v=26.12.18.02">
-  <script src="../assets/mandarin-speech.js?v=26.12.18.02" defer></script>
-  <script src="lessons.js?v=26.12.18.02" defer></script>
+  <link rel="stylesheet" href="../assets/styles.css?v=26.12.18.03">
+  <link rel="stylesheet" href="lessons.css?v=26.12.18.03">
+  <script src="../assets/mandarin-speech.js?v=26.12.18.03" defer></script>
+  <script src="lessons.js?v=26.12.18.03" defer></script>
 </head>
 <body class="lessons-page">
   <main class="app-shell">
@@ -18,6 +18,11 @@
       <p id="page-description">Chọn phần và bài học để xem các thẻ chữ Hán.</p>
     </header>
     <p class="lesson-status" id="lesson-status" role="status" aria-live="polite">Đang tải…</p>
+    <label id="lesson-details-control" class="lesson-details-control" hidden>
+      <input id="lesson-details-switch" type="checkbox" role="switch" aria-controls="lesson-cards" autocomplete="off" checked>
+      <span class="lesson-details-track" aria-hidden="true"></span>
+      Hiện pinyin và nghĩa
+    </label>
     <div id="lesson-content"></div>
   </main>
 </body>
