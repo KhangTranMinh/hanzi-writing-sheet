@@ -66,8 +66,18 @@ func newHandler(s *store, logger *slog.Logger) http.Handler {
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})
-	mux.HandleFunc("GET /api/practice-results", func(w http.ResponseWriter, _ *http.Request) {
-		results, err := s.practiceResults()
+	registerPracticeResults(mux, s, logger, "/api/practice-results", readResultsTable)
+	registerPracticeResults(mux, s, logger, "/api/practice-writing-results", writeResultsTable)
+	// Catch-all: JSON 404 for unknown paths and methods.
+	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
+		writeError(w, http.StatusNotFound, "not_found", "not found")
+	})
+	return recoverMiddleware(logger, logMiddleware(logger, limitBody(mux)))
+}
+
+func registerPracticeResults(mux *http.ServeMux, s *store, logger *slog.Logger, path string, table practiceTable) {
+	mux.HandleFunc("GET "+path, func(w http.ResponseWriter, _ *http.Request) {
+		results, err := s.practiceResults(table)
 		if err != nil {
 			logger.Error("list practice results", "err", err)
 			writeError(w, http.StatusInternalServerError, "internal", "internal error")
@@ -75,7 +85,7 @@ func newHandler(s *store, logger *slog.Logger) http.Handler {
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"results": results})
 	})
-	mux.HandleFunc("PUT /api/practice-results", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("PUT "+path, func(w http.ResponseWriter, r *http.Request) {
 		var result struct {
 			Hanzi   string `json:"hanzi"`
 			Correct *bool  `json:"correct"`
@@ -87,18 +97,13 @@ func newHandler(s *store, logger *slog.Logger) http.Handler {
 			writeError(w, http.StatusBadRequest, "invalid_result", "expected a card and a correct/incorrect result")
 			return
 		}
-		if err := s.savePracticeResult(result.Hanzi, *result.Correct); err != nil {
+		if err := s.savePracticeResult(table, result.Hanzi, *result.Correct); err != nil {
 			logger.Error("save practice result", "err", err)
 			writeError(w, http.StatusInternalServerError, "internal", "internal error")
 			return
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})
-	// Catch-all: JSON 404 for unknown paths and methods.
-	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
-		writeError(w, http.StatusNotFound, "not_found", "not found")
-	})
-	return recoverMiddleware(logger, logMiddleware(logger, limitBody(mux)))
 }
 
 func validID(w http.ResponseWriter, r *http.Request) (string, bool) {

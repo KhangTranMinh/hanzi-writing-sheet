@@ -71,14 +71,15 @@ func TestRoutes(t *testing.T) {
 func TestPracticeResults(t *testing.T) {
 	h, _ := testServer(t)
 	const path = "/api/practice-results"
-	checkResults := func(want string) {
+	const writingPath = "/api/practice-writing-results"
+	checkResults := func(path, want string) {
 		t.Helper()
 		got := do(h, "GET", path, "")
 		if got.Code != 200 || strings.TrimSpace(got.Body.String()) != want {
 			t.Fatalf("GET results = %d %s, want %s", got.Code, got.Body.String(), want)
 		}
 	}
-	checkResults(`{"results":{}}`)
+	checkResults(path, `{"results":{}}`)
 	for _, body := range []string{
 		`{"hanzi":"你好","correct":true}`,
 		`{"hanzi":"谢谢","correct":true}`,
@@ -100,7 +101,12 @@ func TestPracticeResults(t *testing.T) {
 			t.Fatalf("invalid PUT = %d %s", got.Code, got.Body.String())
 		}
 	}
-	checkResults(`{"results":{"你好":false,"谢谢":true}}`)
+	checkResults(writingPath, `{"results":{}}`)
+	if got := do(h, "PUT", writingPath, `{"hanzi":"你好","correct":true}`); got.Code != 204 {
+		t.Fatalf("PUT writing result = %d %s", got.Code, got.Body.String())
+	}
+	checkResults(writingPath, `{"results":{"你好":true}}`)
+	checkResults(path, `{"results":{"你好":false,"谢谢":true}}`)
 }
 
 func TestStoreKeepsFirstDoneTime(t *testing.T) {
@@ -137,7 +143,10 @@ func TestStorePersists(t *testing.T) {
 	if _, err := s.markDone("2026-01-02_03-04-05", time.Now()); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.savePracticeResult("你好", false); err != nil {
+	if err := s.savePracticeResult(readResultsTable, "你好", false); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.savePracticeResult(writeResultsTable, "你好", true); err != nil {
 		t.Fatal(err)
 	}
 	s.Close()
@@ -149,9 +158,13 @@ func TestStorePersists(t *testing.T) {
 	if done, _ := s.list(); len(done) != 1 {
 		t.Fatalf("list = %v", done)
 	}
-	results, err := s.practiceResults()
+	results, err := s.practiceResults(readResultsTable)
 	if correct, exists := results["你好"]; err != nil || len(results) != 1 || !exists || correct {
 		t.Fatalf("practice results = %v, err = %v", results, err)
+	}
+	results, err = s.practiceResults(writeResultsTable)
+	if err != nil || len(results) != 1 || !results["你好"] {
+		t.Fatalf("writing results = %v, err = %v", results, err)
 	}
 }
 
