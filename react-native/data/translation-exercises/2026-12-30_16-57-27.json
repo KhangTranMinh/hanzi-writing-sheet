@@ -1,0 +1,105 @@
+{
+  "created_at": "30/12/2026 16:57:27 (Asia/Ho_Chi_Minh)",
+  "exercises": [
+    {
+      "question": "Xin hỏi, thư viện ở đâu?",
+      "hanzi": "请问，图书馆在哪里？",
+      "pinyin": "Qǐng wèn, tú shū guǎn zài nǎ lǐ?"
+    },
+    {
+      "question": "Ga tàu điện ngầm ở bên cạnh trường học.",
+      "hanzi": "地铁站在学校旁边。",
+      "pinyin": "Dì tiě zhàn zài xué xiào páng biān."
+    },
+    {
+      "question": "Phía trước tòa nhà giảng dạy có một bãi đỗ xe.",
+      "hanzi": "教学楼前面有一个停车场。",
+      "pinyin": "Jiào xué lóu qián miàn yǒu yí ge tíng chē chǎng."
+    },
+    {
+      "question": "Bên trong khuôn viên trường có sân thể dục và nhà thi đấu thể thao.",
+      "hanzi": "校园里面有操场和体育馆。",
+      "pinyin": "Xiào yuán lǐ miàn yǒu cāo chǎng hé tǐ yù guǎn."
+    },
+    {
+      "question": "Hồ bơi ở phía sau nhà thi đấu thể thao.",
+      "hanzi": "游泳池在体育馆后面。",
+      "pinyin": "Yóu yǒng chí zài tǐ yù guǎn hòu miàn."
+    },
+    {
+      "question": "Xin hỏi, nhà ăn có ở bên cạnh ký túc xá sinh viên không?",
+      "hanzi": "请问，食堂在学生宿舍旁边吗？",
+      "pinyin": "Qǐng wèn, shí táng zài xué shēng sù shè páng biān ma?"
+    },
+    {
+      "question": "Tòa nhà giảng dạy số hai thật cao!",
+      "hanzi": "二号教学楼真高！",
+      "pinyin": "Èr hào jiào xué lóu zhēn gāo!"
+    },
+    {
+      "question": "Bên trong thư viện thật yên tĩnh!",
+      "hanzi": "图书馆里面真安静！",
+      "pinyin": "Tú shū guǎn lǐ miàn zhēn ān jìng!"
+    },
+    {
+      "question": "Bên ngoài nhà ăn có nhà vệ sinh không?",
+      "hanzi": "食堂外面有洗手间吗？",
+      "pinyin": "Shí táng wài miàn yǒu xǐ shǒu jiān ma?"
+    },
+    {
+      "question": "Bạn tôi thường chạy bộ ở sân thể dục vào buổi sáng.",
+      "hanzi": "我的朋友早上常常在操场跑步。",
+      "pinyin": "Wǒ de péng you zǎo shang cháng cháng zài cāo chǎng pǎo bù."
+    },
+    {
+      "question": "Cô ấy thích đọc sách ở thư viện.",
+      "hanzi": "她喜欢在图书馆看书。",
+      "pinyin": "Tā xǐ huan zài tú shū guǎn kàn shū."
+    },
+    {
+      "question": "Tối nay nhà thi đấu thể thao có hoạt động gì?",
+      "hanzi": "今天晚上体育馆有什么活动？",
+      "pinyin": "Jīn tiān wǎn shang tǐ yù guǎn yǒu shén me huó dòng?"
+    },
+    {
+      "question": "Bạn có muốn đến nhà thi đấu thể thao tham gia hoạt động không?",
+      "hanzi": "你要去体育馆参加活动吗？",
+      "pinyin": "Nǐ yào qù tǐ yù guǎn cān jiā huó dòng ma?"
+    },
+    {
+      "question": "Ngày mai tôi sẽ cùng mẹ tham quan khuôn viên trường.",
+      "hanzi": "明天我跟妈妈一起参观校园。",
+      "pinyin": "Míng tiān wǒ gēn mā ma yì qǐ cān guān xiào yuán."
+    },
+    {
+      "question": "Tôi và bạn học ăn trưa ở nhà ăn.",
+      "hanzi": "我和同学在食堂吃午饭。",
+      "pinyin": "Wǒ hé tóng xué zài shí táng chī wǔ fàn."
+    },
+    {
+      "question": "Cô ấy muốn luyện tiếng Trung trong ký túc xá.",
+      "hanzi": "她想在宿舍里面练习中文。",
+      "pinyin": "Tā xiǎng zài sù shè lǐ miàn liàn xí Zhōng wén."
+    },
+    {
+      "question": "Bãi đỗ xe ở phía trước hay phía sau tòa nhà giảng dạy số hai?",
+      "hanzi": "停车场在二号教学楼前面还是后面？",
+      "pinyin": "Tíng chē chǎng zài èr hào jiào xué lóu qián miàn hái shi hòu miàn?"
+    },
+    {
+      "question": "Tối nay ai đến thư viện đọc sách?",
+      "hanzi": "今天晚上谁去图书馆看书？",
+      "pinyin": "Jīn tiān wǎn shang shéi qù tú shū guǎn kàn shū?"
+    },
+    {
+      "question": "Xin hỏi, bên ngoài trường có ga tàu điện ngầm không?",
+      "hanzi": "请问，学校外面有地铁站吗？",
+      "pinyin": "Qǐng wèn, xué xiào wài miàn yǒu dì tiě zhàn ma?"
+    },
+    {
+      "question": "Chiều nay chúng ta cùng đến hồ bơi nhé!",
+      "hanzi": "今天下午一起去游泳池吧！",
+      "pinyin": "Jīn tiān xià wǔ yì qǐ qù yóu yǒng chí ba!"
+    }
+  ]
+}
